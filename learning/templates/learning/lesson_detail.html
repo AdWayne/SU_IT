@@ -1,0 +1,78 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}{{ lesson.title }} - SU_IT{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <a href="{% url 'language_detail' lesson.language.pk %}" style="color: #667eea; text-decoration: none;">
+        ← Назад к {{ lesson.language.name }}
+    </a>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+        <h1>{{ lesson.title }}</h1>
+        <p style="color: #666;">{{ lesson.language.name }} - Урок {{ lesson.order }}</p>
+    </div>
+    {% if is_completed %}
+    <span style="padding: 10px 20px; background: #28a745; color: white; border-radius: 8px; font-weight: bold;">
+        ✓ Завершено
+    </span>
+    {% endif %}
+</div>
+
+<div style="background: #f8f9fa; padding: 30px; border-radius: 10px; margin-bottom: 30px;">
+    <div style="line-height: 1.8; font-size: 16px; white-space: pre-wrap;">{{ lesson.content }}</div>
+</div>
+
+{% if lesson.code_example %}
+<div style="margin-bottom: 30px;">
+    <h2>💻 Пример кода</h2>
+    <pre style="background: #2d2d2d; color: #f8f8f2; padding: 20px; border-radius: 8px; overflow-x: auto; line-height: 1.5;"><code>{{ lesson.code_example }}</code></pre>
+</div>
+{% endif %}
+
+{% if quizzes %}
+<div style="background: #fff3cd; padding: 20px; border-radius: 10px; border: 2px solid #ffc107; margin-bottom: 30px;">
+    <h2>🎯 Проверьте свои знания</h2>
+    <p style="margin-bottom: 20px;">Ответьте на вопросы, чтобы закрепить материал</p>
+
+    <form method="post" action="{% url 'quiz_submit' lesson.pk %}">
+        {% csrf_token %}
+        {% for quiz in quizzes %}
+        <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+            <p style="font-weight: bold; margin-bottom: 15px;">{{ forloop.counter }}. {{ quiz.question }}</p>
+            <div style="margin-left: 20px;">
+                <label style="display: block; padding: 10px; cursor: pointer; border-radius: 5px; margin-bottom: 8px; background: #f8f9fa;">
+                    <input type="radio" name="quiz_{{ quiz.id }}" value="A" required style="margin-right: 10px;">
+                    A) {{ quiz.option_a }}
+                </label>
+                <label style="display: block; padding: 10px; cursor: pointer; border-radius: 5px; margin-bottom: 8px; background: #f8f9fa;">
+                    <input type="radio" name="quiz_{{ quiz.id }}" value="B" required style="margin-right: 10px;">
+                    B) {{ quiz.option_b }}
+                </label>
+                <label style="display: block; padding: 10px; cursor: pointer; border-radius: 5px; margin-bottom: 8px; background: #f8f9fa;">
+                    <input type="radio" name="quiz_{{ quiz.id }}" value="C" required style="margin-right: 10px;">
+                    C) {{ quiz.option_c }}
+                </label>
+                <label style="display: block; padding: 10px; cursor: pointer; border-radius: 5px; background: #f8f9fa;">
+                    <input type="radio" name="quiz_{{ quiz.id }}" value="D" required style="margin-right: 10px;">
+                    D) {{ quiz.option_d }}
+                </label>
+            </div>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-success">Проверить ответы</button>
+    </form>
+</div>
+{% endif %}
+
+{% if not is_completed and user.is_authenticated %}
+<form method="post" action="{% url 'mark_complete' lesson.pk %}" style="margin-top: 30px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success">✓ Отметить как завершенное</button>
+</form>
+{% endif %}
+
+{% endblock %}

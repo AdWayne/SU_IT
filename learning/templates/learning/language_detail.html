@@ -1,0 +1,51 @@
+{% extends 'learning/base.html' %}
+{% load learning_extras %}
+
+{% block title %}{{ language.name }} - SU_IT{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <a href="{% url 'languages_list' %}" style="color: #667eea; text-decoration: none;">← Назад к языкам</a>
+</div>
+
+<div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <span style="font-size: 64px; margin-right: 20px;">{{ language.icon }}</span>
+    <div>
+        <h1 style="margin-bottom: 10px;">{{ language.name }}</h1>
+        <span style="display: inline-block; padding: 8px 16px; background: #667eea; color: white; border-radius: 6px;">
+            {{ language.get_difficulty_display }}
+        </span>
+    </div>
+</div>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 40px;">
+    <p style="line-height: 1.8; font-size: 16px;">{{ language.description }}</p>
+</div>
+
+<h2>📚 Уроки курса</h2>
+
+{% if lessons %}
+<div style="margin-top: 20px;">
+    {% for lesson in lessons %}
+    <div style="border: 2px solid #e0e0e0; border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="flex: 1;">
+            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                <span style="display: inline-block; width: 30px; height: 30px; background: #667eea; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 15px; font-weight: bold;">
+                    {{ lesson.order }}
+                </span>
+                <h3 style="margin: 0;">{{ lesson.title }}</h3>
+                {% if progress|get_item:lesson.id %}
+                <span style="margin-left: 15px; color: #28a745; font-size: 20px;">✓</span>
+                {% endif %}
+            </div>
+            <p style="color: #666; margin-left: 45px;">{{ lesson.content|truncatewords:15 }}</p>
+        </div>
+        <a href="{% url 'lesson_detail' lesson.pk %}" class="btn">Открыть →</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p style="color: #666; margin-top: 20px;">Уроки для этого языка пока не добавлены.</p>
+{% endif %}
+
+{% endblock %}

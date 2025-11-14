@@ -1,0 +1,50 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}Главная - SU_IT{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 0;">
+    <h1 style="font-size: 48px; margin-bottom: 20px;">🚀 Добро пожаловать в SU_IT!</h1>
+    <p style="font-size: 20px; color: #666; margin-bottom: 40px;">
+        Платформа для изучения языков программирования
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white;">
+            <h2 style="color: white; font-size: 48px; margin-bottom: 10px;">{{ total_languages }}</h2>
+            <p style="font-size: 18px;">Языков программирования</p>
+        </div>
+        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 30px; border-radius: 15px; color: white;">
+            <h2 style="color: white; font-size: 48px; margin-bottom: 10px;">∞</h2>
+            <p style="font-size: 18px;">Возможностей обучения</p>
+        </div>
+        <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; border-radius: 15px; color: white;">
+            <h2 style="color: white; font-size: 48px; margin-bottom: 10px;">💯</h2>
+            <p style="font-size: 18px;">Качество материалов</p>
+        </div>
+    </div>
+
+    <a href="{% url 'languages_list' %}" class="btn" style="font-size: 18px; padding: 15px 40px; margin-top: 20px;">
+        Начать обучение →
+    </a>
+</div>
+
+<div style="margin-top: 60px;">
+    <h2 style="text-align: center; margin-bottom: 30px;">📚 Доступные языки программирования</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+        {% for lang in languages %}
+        <a href="{% url 'language_detail' lang.pk %}" style="text-decoration: none;">
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center; transition: transform 0.3s, box-shadow 0.3s; border: 2px solid transparent;">
+                <div style="font-size: 48px; margin-bottom: 10px;">{{ lang.icon }}</div>
+                <h3 style="color: #333; margin-bottom: 5px;">{{ lang.name }}</h3>
+                <span style="display: inline-block; padding: 5px 10px; background: #667eea; color: white; border-radius: 5px; font-size: 12px;">
+                    {{ lang.get_difficulty_display }}
+                </span>
+            </div>
+        </a>
+        {% empty %}
+        <p>Языки программирования пока не добавлены.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

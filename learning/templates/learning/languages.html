@@ -1,0 +1,28 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}Языки программирования - SU_IT{% endblock %}
+
+{% block content %}
+<h1>📖 Все языки программирования</h1>
+<p style="color: #666; margin-bottom: 30px;">Выберите язык для начала обучения</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+    {% for lang in languages %}
+    <div style="border: 2px solid #e0e0e0; border-radius: 12px; padding: 25px; transition: all 0.3s;">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+            <span style="font-size: 48px; margin-right: 15px;">{{ lang.icon }}</span>
+            <div>
+                <h3 style="margin-bottom: 5px;">{{ lang.name }}</h3>
+                <span style="display: inline-block; padding: 4px 8px; background: #667eea; color: white; border-radius: 4px; font-size: 12px;">
+                    {{ lang.get_difficulty_display }}
+                </span>
+            </div>
+        </div>
+        <p style="color: #666; margin-bottom: 20px; line-height: 1.6;">{{ lang.description|truncatewords:20 }}</p>
+        <a href="{% url 'language_detail' lang.pk %}" class="btn">Изучать →</a>
+    </div>
+    {% empty %}
+    <p>Языки программирования пока не добавлены. Зайдите в админ-панель для добавления контента.</p>
+    {% endfor %}
+</div>
+{% endblock %}
